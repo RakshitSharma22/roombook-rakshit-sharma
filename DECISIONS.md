@@ -70,3 +70,26 @@
 ### AI Usage
 - Used ChatGPT to explore concurrency handling approaches and prepare the concurrent booking test.
 - Reviewed, implemented, and tested the changes manually.
+
+
+## Task 4 — Meeting Slot Finder UI
+
+### Technical Decisions
+- Created a reusable React component for finding and booking meeting slots.
+- Used React hooks for form state, API integration, and loading states.
+- Reused the existing date navigation and booking list components.
+- Used a callback and refresh key to update the booking list without reloading the page.
+- Handled stale slots using HTTP 409 responses and prompted users to search again.
+
+### Assumptions
+- Empty attendee lists are allowed for room-only reservations.
+- Changing scheduling criteria clears previously suggested slots.
+- All meeting times are displayed in IST.
+
+### Limitations
+- Frontend functionality is tested manually.
+- Suggested slots are not reserved until booking succeeds.
+
+### AI Usage
+- Used ChatGPT to assist with component design, API integration, and debugging.
+- Reviewed and manually implemented the suggested changes.
