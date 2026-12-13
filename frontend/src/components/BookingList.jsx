@@ -2,19 +2,33 @@ import { useEffect, useState } from "react";
 import { getBookings } from "../api.js";
 import { formatTime } from "../dates.js";
 
-export default function BookingList({ date }) {
+export default function BookingList({ date, refreshKey })  {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let active = true;
+  
     setLoading(true);
     setError(null);
+    setBookings([]);
+  
     getBookings(date)
-      .then(setBookings)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [date]);
+      .then((data) => {
+        if (active) setBookings(data);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+  
+    return () => {
+      active = false;
+    };
+  }, [date, refreshKey]);
 
   return (
     <section className="card">
