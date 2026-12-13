@@ -22,3 +22,10 @@ export const createBooking = (booking) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(booking),
   });
+
+export const suggestSlots = (roomId, payload) =>
+  request(`/rooms/${roomId}/suggest`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
