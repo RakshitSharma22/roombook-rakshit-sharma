@@ -15,12 +15,25 @@ from app.seed import seed  # noqa: E402
 
 
 @pytest.fixture
-def client():
+def client(tmp_path):
+    db_path = tmp_path / "test_roombook.db"
+
     engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+        f"sqlite:///{db_path}",
+        connect_args={
+            "check_same_thread": False,
+            "timeout": 10,
+        },
     )
+
     Base.metadata.create_all(bind=engine)
-    TestSession = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+
+    TestSession = sessionmaker(
+        bind=engine,
+        autoflush=False,
+        expire_on_commit=False,
+    )
+
     with TestSession() as db:
         seed(db)
 
@@ -32,7 +45,10 @@ def client():
             db.close()
 
     app.dependency_overrides[get_db] = override_get_db
-    with TestClient(app) as test_client:
-        yield test_client
-    app.dependency_overrides.clear()
-    engine.dispose()
+
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+    finally:
+        app.dependency_overrides.clear()
+        engine.dispose()
