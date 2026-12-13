@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 def test_list_bookings_for_date(client):
     res = client.get("/bookings", params={"date": "2026-12-07"})
     assert res.status_code == 200
@@ -100,3 +102,50 @@ def test_back_to_back_booking_allowed(client):
 
     assert res.status_code == 201
     assert res.json()["title"] == "Back to back meeting"    
+
+
+#TASK-3
+def test_concurrent_booking_prevents_double_booking(client):
+    barrier = Barrier(2)
+
+    payload = {
+        "room_id": 3,
+        "creator_id": 2,
+        "title": "Concurrent meeting",
+        "attendee_ids": [2],
+        "start": "2026-12-07T15:00:00",
+        "end": "2026-12-07T15:30:00",
+    }
+
+    def book_room():
+        barrier.wait(timeout=5)
+        response = client.post("/bookings", json=payload)
+        return response.status_code
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        future1 = executor.submit(book_room)
+        future2 = executor.submit(book_room)
+
+        results = [
+            future1.result(),
+            future2.result()
+        ]
+
+    assert sorted(results) == [201, 409]
+
+    response = client.get(
+        "/bookings",
+        params={
+            "date": "2026-12-07",
+            "room_id": 3
+        }
+    )
+
+    assert response.status_code == 200
+
+    bookings = [
+        booking for booking in response.json()
+        if booking["title"] == "Concurrent meeting"
+    ]
+
+    assert len(bookings) == 1    

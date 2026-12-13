@@ -47,3 +47,26 @@
 ### AI Usage
 - Used ChatGPT for API design, and test preparation.
 - Reviewed and manually implemented the suggested changes.
+
+## Task 3 — Prevent Double Booking
+
+### Technical Decisions
+- Used SQLite's `BEGIN IMMEDIATE` transaction to prevent concurrent overlapping room bookings.
+- Acquired the write lock before checking existing bookings to avoid race conditions.
+- Returned HTTP 409 Conflict when an overlapping booking was detected.
+- Added transaction rollback for failed booking requests.
+- Preferred database-level locking over application-level locks to support multiple application processes.
+
+### Testing
+- Used a file-based SQLite test database with separate connections.
+- Added a concurrency test using two simultaneous booking requests.
+- Verified that exactly one request succeeds with HTTP 201 and the other returns HTTP 409.
+
+### Limitations
+- SQLite uses database-level write locking, which limits concurrent write operations.
+- The current implementation is SQLite-specific.
+
+
+### AI Usage
+- Used ChatGPT to explore concurrency handling approaches and prepare the concurrent booking test.
+- Reviewed, implemented, and tested the changes manually.
