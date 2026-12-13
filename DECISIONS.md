@@ -93,3 +93,26 @@
 ### AI Usage
 - Used ChatGPT to assist with component design, API integration, and debugging.
 - Reviewed and manually implemented the suggested changes.
+
+## Future Improvements — With More Time
+
+### Functional Improvements
+
+- **Room Capacity Validation:** Validate the number of attendees against the selected room's capacity before suggesting slots or creating bookings.
+- **Past Date Validation:** Prevent users from scheduling meetings on past dates or selecting time slots that have already passed.
+- **Room Management:** Add a dedicated UI for creating rooms, viewing room details, and managing existing rooms.
+- **Booking Management:** Allow users to cancel, edit, or reschedule existing meetings.
+- **Requester Availability:** Automatically include the requester in availability checks when they are expected to attend the meeting.
+- **Booking Validation:** Revalidate attendee availability, cleaning buffers, office hours, lunch restrictions, and intern restrictions during booking creation.
+- **Room Filtering:** Allow users to filter available rooms based on capacity and meeting requirements.
+- **Meeting Notifications:** Notify attendees when a meeting is scheduled, updated, or cancelled.
+
+### Technical Improvements
+
+- **Reusable Validation:** Move common scheduling rules into a shared service to avoid duplicate validation logic.
+- **Database Concurrency:** Support PostgreSQL with more granular locking for better scalability.
+- **Authentication and Authorization:** Introduce user authentication and role-based permissions for booking and room management.
+- **Frontend Testing:** Add automated tests for form validation, booking workflows, and stale slot handling.
+- **User Experience:** Improve form validation, calendar-based navigation, and visual representation of room availability.
+
+These improvements were kept outside the current implementation to prioritize the core assignment requirements within the given time constraints.
