@@ -82,3 +82,21 @@ def test_unknown_attendee(client):
         },
     )
     assert res.status_code == 400
+
+
+## Fix -1
+def test_back_to_back_booking_allowed(client):
+    res = client.post(
+        "/bookings",
+        json={
+            "room_id": 1,
+            "creator_id": 2,
+            "title": "Back to back meeting",
+            "attendee_ids": [2],
+            "start": "2026-12-07T11:30:00",
+            "end": "2026-12-07T12:30:00",
+        },
+    )
+
+    assert res.status_code == 201
+    assert res.json()["title"] == "Back to back meeting"    
