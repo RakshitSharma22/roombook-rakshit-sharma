@@ -20,3 +20,30 @@
 
 - Used ChatGPT  assist with regression test preparation.
 - An initial AI-generated test used 11:00–12:00, which overlapped an existing 10:00–11:30 booking. I corrected the test to use 11:30–12:30 to validate the actual boundary condition.
+
+
+## Task 2 — Slot Suggestions
+
+### Technical Decisions
+- Implemented `POST /rooms/{room_id}/suggest` to return the earliest three available slots.
+- Used a simple 15-minute scanning approach because the scheduling window is small.
+- Used set intersection to identify attendee conflicts across all rooms.
+- Reused the existing overlap function for conflict detection.
+
+### Assumptions
+- All timings follow IST and defined office hours.
+- The requester is considered an attendee only when explicitly selected.
+- Cleaning buffers apply to rooms, not attendees.
+- Suggested slots are alternatives, not confirmed reservations.
+
+### Testing
+- Added tests for slot availability, attendee conflicts, cleaning buffers, lunch restrictions, weekends, invalid durations, and intern restrictions.
+
+### Limitations
+- Room capacity validation is not implemented.
+- Availability may change between suggestion and booking.
+- Booking creation does not enforce all suggestion rules.
+
+### AI Usage
+- Used ChatGPT for API design, and test preparation.
+- Reviewed and manually implemented the suggested changes.
